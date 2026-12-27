@@ -1,0 +1,909 @@
+/* Minimal, black on white (white on black in dark mode). The only colours mark quiz answers (green
+   for right, red for wrong, amber for missed), plus the red heart and blue book in the footer and the
+   perfect-score celebration. */
+
+@font-face {
+  font-family: "Reggae One"; /* Latin letters only; licence in fonts/reggae-one-OFL.txt */
+  src: url("fonts/reggae-one-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #161616;
+  --muted: #666666;
+  --border: #dcdcdc;
+  --soft: #f3f3f3;
+  --right: #1d7a3e;
+  --wrong: #b3261e;
+  --missed: #9a6700;
+  --radius: 6px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #ececec;
+    --muted: #a0a0a0;
+    --border: #363636;
+    --soft: #1f1f1f;
+    --right: #6fcf8e;
+    --wrong: #f2897f;
+    --missed: #e3b341;
+  }
+}
+
+/* --- base --- */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important; /* also when a rule below sets `display` */
+}
+
+/* Only the current view shows: <html data-view> names it (set from the URL in index.html, before the first
+   paint), and each part of the page lists the views it belongs to in data-views. */
+[data-view="home"] [data-views]:not([data-views~="home"]),
+[data-view="entry"] [data-views]:not([data-views~="entry"]),
+[data-view="quiz"] [data-views]:not([data-views~="quiz"]),
+[data-view="our-story"] [data-views]:not([data-views~="our-story"]) {
+  display: none !important;
+}
+
+/* Always show the scrollbar, so the layout doesn't jump sideways between short and long views. */
+html {
+  overflow-y: scroll;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans JP", sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Headings get focus from code only, to announce a new view. */
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  padding: 9px 20px;
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: .85;
+}
+
+.button-plain {
+  background: transparent;
+  color: var(--text);
+}
+
+.button[aria-disabled="true"] {
+  border-color: var(--border);
+  background: var(--soft);
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Loading: a spinner in place of the label, at the same size. It waits 0.15s, so a quick answer doesn't flicker. */
+.button[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+  animation: hide-label 0s .15s forwards;
+}
+
+.button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--bg);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite, appear 0s .15s backwards;
+}
+
+@keyframes hide-label {
+  to {
+    color: transparent;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+/* Following a link to a page that is slow to load: the current page fades after 0.3s. */
+main[aria-busy="true"] {
+  opacity: .5;
+  transition: opacity .2s .3s;
+}
+
+/* --- page frame --- */
+
+.page,
+.footer-content {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* The landing page is wider, to fit two columns of text; the footer lines up with it. */
+[data-view="home"] .page,
+.footer-content {
+  max-width: 1040px;
+}
+
+/* The full width of the page. */
+.site-header {
+  padding: 16px 16px 0;
+}
+
+/* The same bar in every view: name of the site on the left (except on home, which has the big title), otaku
+   name on the right. Its fixed height keeps the name, and what follows the bar, in place in every view. */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 2.25rem; /* fits the site name and the otaku name; rem, so it grows with the browser's text size */
+}
+
+.page {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+/* At least a screen tall, so even a short page opens without the footer: it is reached by scrolling. */
+main {
+  min-height: 100vh;
+}
+
+.brand,
+.hero h1 {
+  font-family: "Reggae One", system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.brand {
+  flex: none;
+  font-size: 1.35rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.otaku-name {
+  min-width: 0;
+  margin: 0 0 0 auto; /* on the right, with or without the site name */
+  font-size: 1.2rem;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 20px 0;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+
+@media (max-width: 860px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 20px;
+}
+
+.site-footer nav a {
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--text);
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  fill: currentColor;
+}
+
+/* Text with an icon beside it, centred on one line; never split across two lines. */
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heart {
+  color: #e5484d;
+}
+
+.book {
+  width: 1.4em;
+  height: 1.4em;
+  color: #3b82f6;
+}
+
+/* --- search --- */
+
+.search {
+  width: 100%;
+  max-width: 460px;
+  margin: clamp(64px, 12vh, 112px) auto 56px;
+}
+
+.combobox {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+input[type="search"],
+input[type="text"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit; /* 16px: iOS zooms into inputs with smaller text */
+  line-height: 1.4;
+  padding: 7px 12px;
+}
+
+#search-input {
+  padding: 7px 34px;
+  text-overflow: ellipsis;
+}
+
+input[type="search"]:focus,
+input[type="text"]:focus {
+  border-color: var(--text);
+  outline: 1px solid var(--text);
+  outline-offset: 0;
+}
+
+#search-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.combobox .spinner {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  margin-top: -8px;
+}
+
+.debug-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.debug-toggle input {
+  margin: 0;
+}
+
+#search-listbox {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  max-height: 60vh;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.option[aria-selected="true"] {
+  background: var(--soft);
+}
+
+.option-note,
+.option-empty {
+  padding: 8px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.thumb {
+  flex: none;
+  width: 40px;
+  height: 56px;
+  border-radius: 3px;
+  object-fit: cover;
+  background: var(--soft);
+}
+
+.option-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.option-title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.option-aka,
+.option-meta {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.option-debug {
+  color: var(--muted);
+  font: .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: .72rem;
+  white-space: nowrap;
+}
+
+/* Unaired entries (R14): greyed out, not selectable, with a tooltip giving the reason. */
+.is-disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: .75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --- landing page --- */
+
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 13vw, 6rem);
+  line-height: 1.1;
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 16px auto;
+  color: var(--muted); /* a subtitle; the intro below it is the main text */
+}
+
+.hero p,
+.intro p {
+  font-size: 1.05rem;
+}
+
+/* Two columns, or one when there is no room for both. */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 28px 56px;
+  margin: 16px 0 48px;
+}
+
+.intro h2 {
+  margin-bottom: 10px;
+  font-size: clamp(1.4rem, 4vw, 1.7rem);
+}
+
+.intro p {
+  margin: 0;
+}
+
+.intro strong {
+  color: var(--text);
+}
+
+.coming-soon {
+  margin: 48px 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.franchise + .franchise {
+  margin-top: 36px;
+}
+
+.franchise h2 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 20px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 225 / 320;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--soft);
+}
+
+.card-title {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+a.card:hover .card-title {
+  text-decoration: underline;
+}
+
+.card-meta {
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* --- entry page --- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* One row of label-over-value pairs, wrapping onto more rows when narrow. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 16px 0;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* The summary: a full-width row under the poster and the details. */
+.entry-summary {
+  grid-column: 1 / -1;
+}
+
+.entry-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.quiz-intro {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.quiz-intro h2 {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 560px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry .poster {
+    width: 150px;
+  }
+}
+
+/* --- our story page --- */
+
+.our-story h1 {
+  margin-bottom: 12px;
+}
+
+.our-story h2 {
+  margin: 28px 0 8px;
+}
+
+/* --- name dialog --- */
+
+dialog {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .5);
+}
+
+dialog h2 {
+  margin-bottom: 8px;
+}
+
+dialog .actions {
+  margin-top: 16px;
+}
+
+/* --- quiz --- */
+
+.quiz-problem {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.quiz h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.85rem, 5vw, 2.1rem);
+  text-wrap: balance;
+  text-align: center;
+}
+
+.form-problem {
+  min-height: 1.6em; /* room for the message, so the page doesn't shift when it appears */
+  margin: 12px 0 0;
+}
+
+.instructions {
+  margin: 24px 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.question {
+  min-width: 0; /* fieldsets otherwise refuse to shrink below their content */
+  margin: 72px 0;
+  padding: 0;
+  border: 0;
+}
+
+.question legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.instructions + .question {
+  margin-top: 20px;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Questions and answers can't be selected until the quiz is submitted. */
+.quiz form:not(.is-done) {
+  -webkit-user-select: none; /* Safari */
+  user-select: none;
+}
+
+.quiz form:not(.is-done) .choice:hover {
+  border-color: var(--text);
+}
+
+.choice input {
+  flex: none;
+  margin: 0;
+}
+
+.choice-text {
+  flex: 1;
+  min-width: 60%;
+}
+
+.is-done .choice {
+  cursor: default;
+}
+
+.choice.is-right {
+  border-color: var(--right);
+}
+
+.choice.is-wrong {
+  border-color: var(--wrong);
+}
+
+/* A correct answer that was not chosen: also dashed, since amber, green and red can look alike to
+   colour-blind users. */
+.choice.is-missed {
+  border: 1px dashed var(--missed);
+}
+
+.is-missed .choice-note {
+  color: var(--missed);
+}
+
+.choice-note {
+  font-size: .8rem;
+}
+
+.verdict {
+  margin-left: 10px;
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+.verdict.is-right,
+.is-right .choice-note {
+  color: var(--right);
+}
+
+.verdict.is-wrong,
+.is-wrong .choice-note,
+.form-problem {
+  color: var(--wrong);
+}
+
+.explanation {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.result {
+  margin-top: 20px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+}
+
+.score {
+  margin-bottom: 4px;
+  font-size: 2.25rem;
+}
+
+.score-message {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+}
+
+/* --- perfect-score celebration --- */
+
+/* Built by celebration.js; a layer over the page that lets every click through. */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 100; /* above the search listbox */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A star (see celebration.js) falls and sways at once: two animations on two properties, translate for
+   the fall and transform for the sway, which add up. */
+.star {
+  position: absolute;
+  top: calc(var(--size) * -2);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  color: var(--shade);
+  animation:
+    star-fall var(--fall-time) linear var(--delay) both,
+    star-sway var(--sway-time) ease-in-out var(--sway-delay) infinite alternate;
+}
+
+@keyframes star-fall {
+  to {
+    translate: 0 calc(100vh + var(--size) * 4);
+  }
+}
+
+/* ease-in-out, back and forth: the star slows to a stop before each turn, like a pendulum. */
+@keyframes star-sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1));
+  }
+  to {
+    transform: translateX(var(--sway));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+
+  .button[aria-busy="true"]::after {
+    animation-duration: 2s, 0s; /* spin, appear */
+  }
+}

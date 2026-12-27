@@ -1,0 +1,21 @@
+# Python / tooling: rebuilt by uv, pytest and ruff
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets, personal and per-machine settings
+.env
+.env.*
+.claude/settings.local.json
+CLAUDE.local.md
+.vercel/
+
+# Huge Knowledge base
+kb/
+
+TODO.*
+content/questions/drafts/
+
+anime-offline-database*

@@ -1,0 +1,465 @@
+{
+  "next_id": 20,
+  "questions": [
+    {
+      "id": 0,
+      "text": "On the hijacked bus, how did Light get the FBI agent tailing him to reveal who he was?",
+      "choices": [
+        {
+          "text": "He demanded proof that the man wasn't the hijacker's accomplice",
+          "correct": true
+        },
+        {
+          "text": "He disarmed the hijacker in front of him and won his trust",
+          "correct": false
+        },
+        {
+          "text": "He read the man's name with the Shinigami eyes",
+          "correct": false
+        },
+        {
+          "text": "He dropped a note that made the hijacker shoot at the agent",
+          "correct": false
+        }
+      ],
+      "explanation": "Light said hijackers often plant a partner among the passengers, so Penber showed his FBI ID to prove he wasn't one. Light never disarmed anyone: the hijacker fired at Ryuk, ran off the bus and was hit by a car."
+    },
+    {
+      "id": 1,
+      "text": "Which of these were part of how Light killed the twelve FBI agents?",
+      "choices": [
+        {
+          "text": "He told Penber his fiancée and family were the real hostages",
+          "correct": true
+        },
+        {
+          "text": "Death Note pages were covered so only blank spaces showed",
+          "correct": true
+        },
+        {
+          "text": "Penber looked at each agent's photo as he wrote their name",
+          "correct": true
+        },
+        {
+          "text": "He showed Penber his face to prove he really was Kira",
+          "correct": false
+        }
+      ],
+      "explanation": "Threatening his loved ones, Light had Penber write each agent's name while looking at their photo, on Death Note pages hidden under covers. Light stayed behind him the whole time, and Penber only saw his face as he was dying."
+    },
+    {
+      "id": 2,
+      "text": "When L had hidden cameras installed in the Yagami home and watched Light's room, Light already had criminals set to die weeks in advance. Why did he also secretly kill criminals right after their names were broadcast?",
+      "choices": [
+        {
+          "text": "L knew Kira could set the time of death, so only fresh kills would clear him",
+          "correct": true
+        },
+        {
+          "text": "The Death Note can't schedule deaths more than a few days ahead",
+          "correct": false
+        },
+        {
+          "text": "His scheduled deaths would stop if he couldn't keep watching the news",
+          "correct": false
+        },
+        {
+          "text": "He wanted L to see him writing names, as bait",
+          "correct": false
+        }
+      ],
+      "explanation": "Since L knew Kira controls the time of death, scheduled deaths proved nothing. Criminals dying minutes after their names aired, while Light seemed to have no TV, made L his alibi. He hid the writing; he didn't want it seen."
+    },
+    {
+      "id": 3,
+      "text": "When L revealed himself to Light at the To-Oh entrance ceremony, why didn't Light simply kill him?",
+      "choices": [
+        {
+          "text": "The task force would know they had met, so L's death would point to Light",
+          "correct": true
+        },
+        {
+          "text": "Writing \"Hideki Ryuga\" might kill the idol with that name instead",
+          "correct": true
+        },
+        {
+          "text": "The student claiming to be L might be a double",
+          "correct": true
+        },
+        {
+          "text": "Rem had threatened to kill him if he acted on his own",
+          "correct": false
+        }
+      ],
+      "explanation": "Any death of L would now point to Light, the alias could kill the real idol, and L might have sent a double. Rem doesn't appear until the second Kira shows up, later on."
+    },
+    {
+      "id": 4,
+      "text": "When Watari revealed that L had arranged money for members who lost their police jobs, how did Aizawa react?",
+      "choices": [
+        {
+          "text": "He quit, furious that L had been testing their loyalty",
+          "correct": true
+        },
+        {
+          "text": "He stayed, since the money solved his family's problems",
+          "correct": false
+        },
+        {
+          "text": "He stayed, but only to honor Ukita's memory",
+          "correct": false
+        },
+        {
+          "text": "He quit after L ordered him back to the NPA",
+          "correct": false
+        }
+      ],
+      "explanation": "Rather than reassure him, the offer showed Aizawa that L had been testing them and still didn't trust them, so he quit. L had left the choice to each member."
+    },
+    {
+      "id": 5,
+      "text": "Why did Light have Ryuk write two fake rules into the notebook before it went to Higuchi?",
+      "choices": [
+        {
+          "text": "A 13-day rule would clear him and Misa after their long confinement",
+          "correct": true
+        },
+        {
+          "text": "A rule that destroying it kills everyone who touched it would keep it safe",
+          "correct": true
+        },
+        {
+          "text": "To make Higuchi kill on a fixed rhythm that L could detect",
+          "correct": false
+        },
+        {
+          "text": "To lure L into testing the notebook on a condemned prisoner",
+          "correct": false
+        }
+      ],
+      "explanation": "The 13-day rule cleared Light and Misa, who were held for over fifty days, and the destruction rule stopped the team from destroying the notebook, so Light's memories were safe. L's planned test was a danger to Light, and Rem killed L before it could happen."
+    },
+    {
+      "id": 6,
+      "text": "After Misa started killing criminals again, why did Light ask the team what punishment the notebook's user would face?",
+      "choices": [
+        {
+          "text": "So Rem would realize Misa faced execution unless L died",
+          "correct": true
+        },
+        {
+          "text": "To learn whether Higuchi's Yotsuba partners would be prosecuted",
+          "correct": false
+        },
+        {
+          "text": "To test whether Matsuda had begun to suspect Misa",
+          "correct": false
+        },
+        {
+          "text": "To convince the team to stop hunting the new killer",
+          "correct": false
+        }
+      ],
+      "explanation": "When the answer was the death penalty, Rem understood the trap: only writing L's name could save Misa, even though it would kill Rem. Light was counting on exactly that."
+    },
+    {
+      "id": 7,
+      "text": "After Aizawa's anonymous call, what led Near to conclude that the second L was Light Yagami?",
+      "choices": [
+        {
+          "text": "Aizawa's silence showed the first suspect had asked to be confined",
+          "correct": true
+        },
+        {
+          "text": "He learned that Chief Yagami and the first suspect were father and son",
+          "correct": true
+        },
+        {
+          "text": "Aizawa told him the suspect's name outright",
+          "correct": false
+        },
+        {
+          "text": "Aizawa's marked notepads proved Light was passing notes",
+          "correct": false
+        }
+      ],
+      "explanation": "Near saw that Kira had used a confinement he asked for to clear his name, and the father-son link pointed to Light. Aizawa refused to name anyone, and the notepad trick came later."
+    },
+    {
+      "id": 8,
+      "text": "In hospital, Soichiro was sure Light couldn't be Kira because he could see Light's lifespan. Why could he see it?",
+      "choices": [
+        {
+          "text": "Light had given up ownership and only carried a borrowed notebook",
+          "correct": true
+        },
+        {
+          "text": "Light had already given his original notebook back to Sidoh",
+          "correct": false
+        },
+        {
+          "text": "Light had lost his memories of the Death Note again",
+          "correct": false
+        },
+        {
+          "text": "The eyes only hide the lifespans of owners who touch their notebook",
+          "correct": false
+        }
+      ],
+      "explanation": "The eyes hide only Death Note owners' lifespans. Light had given up ownership of Rem's old notebook and was carrying Misa's against his skin to keep his memories. He only got his original back, and returned it to Sidoh, after Soichiro died."
+    },
+    {
+      "id": 9,
+      "text": "How did the SPK end up holding Mikami's real Death Note at the warehouse?",
+      "choices": [
+        {
+          "text": "Mikami broke his routine to write Takada's name, and Gevanni followed him",
+          "correct": true
+        },
+        {
+          "text": "Mello took it from Takada and left it for the SPK to find",
+          "correct": false
+        },
+        {
+          "text": "Ryuk told Near where Mikami was hiding it",
+          "correct": false
+        },
+        {
+          "text": "Gevanni found it in Mikami's gym locker on his first search",
+          "correct": false
+        }
+      ],
+      "explanation": "After Takada was kidnapped, Mikami went to his bank against his routine to write her name in the real notebook. Gevanni found it there and swapped it for a copy. The gym locker notebook was the decoy."
+    },
+    {
+      "id": 10,
+      "text": "During the bus-jacking on Light's date, the hijacker suddenly emptied his gun at what looked like thin air. Why?",
+      "choices": [
+        {
+          "text": "He had touched a Death Note page, so he could see Ryuk",
+          "correct": true
+        },
+        {
+          "text": "Light had written that he would see a horrific phantom",
+          "correct": true
+        },
+        {
+          "text": "Ryuk showed himself on purpose to drive him off the bus",
+          "correct": false
+        },
+        {
+          "text": "He was hallucinating from the drugs he was on",
+          "correct": false
+        }
+      ],
+      "explanation": "Light's crumpled note was written on a Death Note page, so touching it let the hijacker see Ryuk, exactly as Light had written (\"sees a horrific phantom, empties his gun\"). Penber thought he was hallucinating, but he really saw Ryuk."
+    },
+    {
+      "id": 11,
+      "text": "At his first meeting with the task force, L argued that Kira must be one of the people the FBI agents investigated in their first days in Japan. What did he base this on?",
+      "choices": [
+        {
+          "text": "Kira tested controlling victims days after the agents arrived",
+          "correct": true
+        },
+        {
+          "text": "A wave of minor offenders died, hiding the few used on the agents",
+          "correct": true
+        },
+        {
+          "text": "Station footage showed Kira on Penber's train",
+          "correct": false
+        },
+        {
+          "text": "Penber's fiancée told L that Penber had shown his ID on a bus",
+          "correct": false
+        }
+      ],
+      "explanation": "Kira tested controlling prisoners five days after the FBI arrived, then killed many minor offenders so the few he used against the agents couldn't be singled out. Naomi never reached L, and the station footage was studied later and never showed Kira."
+    },
+    {
+      "id": 12,
+      "text": "When Light secretly wrote the name Penber's fiancée had given him, she didn't die. What made him realize why?",
+      "choices": [
+        {
+          "text": "Ryuk had laughed whenever that name came up",
+          "correct": true
+        },
+        {
+          "text": "Ryuk told him the note doesn't work on false names",
+          "correct": false
+        },
+        {
+          "text": "He had glimpsed another name on her driver's license",
+          "correct": false
+        },
+        {
+          "text": "He realized he had misspelled the name she gave",
+          "correct": false
+        }
+      ],
+      "explanation": "The criminals he'd tested had died on schedule, and Ryuk had laughed when she said \"Shoko Maki\", so Light worked out it was an alias. She only showed him her real license later."
+    },
+    {
+      "id": 13,
+      "text": "After Misa was arrested as the second Kira, why did L tell Soichiro (Light's father) that Light was now his prime suspect?",
+      "choices": [
+        {
+          "text": "Light had called Misa's phone, which L had secretly taken",
+          "correct": true
+        },
+        {
+          "text": "Misa named Light as Kira under interrogation",
+          "correct": false
+        },
+        {
+          "text": "Light's DNA was also found on the Sakura TV tapes",
+          "correct": false
+        },
+        {
+          "text": "Light had asked to see Misa in custody",
+          "correct": false
+        }
+      ],
+      "explanation": "L stole Misa's phone in the crowd at the university, so when Light slipped away and called her, the call came straight to L. Misa never confessed anything, even under interrogation."
+    },
+    {
+      "id": 14,
+      "text": "On their car date, Misa, who had no memories of the Death Note, managed to get Kyosuke Higuchi to say out loud that he was Kira. What made him say it?",
+      "choices": [
+        {
+          "text": "She said she was the Second Kira and would prove it only to Kira, whose bride she wanted to be",
+          "correct": true
+        },
+        {
+          "text": "Rem killed the man he named while Misa faked writing, proving she was the Second Kira",
+          "correct": false
+        },
+        {
+          "text": "She showed him the scrap of Rem's notebook as proof that she was the Second Kira",
+          "correct": false
+        },
+        {
+          "text": "He believed her memories had come back, so she would soon recognise him as Kira anyway",
+          "correct": false
+        }
+      ],
+      "explanation": "Wanting to marry her, Higuchi said he was Kira to test her. Rem killed Kaneboshi only after that, while Misa faked writing, and Higuchi knew she couldn't remember being a Kira."
+    },
+    {
+      "id": 15,
+      "text": "During Misa's interview with Yotsuba group, she knew which member was Kira even though she had no memories of the Death Note. Which of these made that possible?",
+      "choices": [
+        {
+          "text": "Rem stood over Higuchi at the interview to show her who he was",
+          "correct": true
+        },
+        {
+          "text": "Rem touched Misa with a scrap of the notebook",
+          "correct": true
+        },
+        {
+          "text": "Rem's scrap of the notebook brought back her memories of being Kira",
+          "correct": false
+        },
+        {
+          "text": "She saw with her Shinigami eyes that his lifespan was hidden",
+          "correct": false
+        }
+      ],
+      "explanation": "Rem pointed out Higuchi to Misa by standing right behind him. And touching the scrap let Misa see Rem."
+    },
+    {
+      "id": 16,
+      "text": "Right after Higuchi's arrest, Light touched the notebook and remembered everything. Could he simply have handed it back to L and kept those memories?",
+      "choices": [
+        {
+          "text": "Yes, touching it once restored them for good",
+          "correct": false
+        },
+        {
+          "text": "No, because Light was not the notebook owner at that time",
+          "correct": true
+        },
+        {
+          "text": "Yes, because he had owned that notebook before",
+          "correct": false
+        },
+        {
+          "text": "No, because the 13-day rule would have killed him",
+          "correct": false
+        }
+      ],
+      "explanation": "Without ownership, the memories last only while he touches the notebook. So Light killed Higuchi with the scrap in his watch without letting go, and the notebook became his again."
+    },
+    {
+      "id": 17,
+      "text": "Just before L could test the 13-day rule, Rem killed him, knowing it would cost her own life. Why did she do it?",
+      "choices": [
+        {
+          "text": "Light had set things up so Misa would be caught and executed unless L died",
+          "correct": true
+        },
+        {
+          "text": "She wanted to help Kira",
+          "correct": false
+        },
+        {
+          "text": "Light was counting on Rem's love for Misa to push her into it",
+          "correct": true
+        },
+        {
+          "text": "She was only carrying out the order Light had given her",
+          "correct": false
+        }
+      ],
+      "explanation": "Light arranged it so only L's death could save Misa from execution, counting on Rem's love for her. Rem saw through it and knew it would kill her, but chose Misa anyway: manipulation, not an order."
+    },
+    {
+      "id": 18,
+      "text": "After Mello abducted Takada, she killed him with a scrap of the notebook hidden on her. How did she know his real name?",
+      "choices": [
+        {
+          "text": "Soichiro had seen it with the Shinigami eyes, and Light passed it on",
+          "correct": true
+        },
+        {
+          "text": "Mikami saw Mello's face during the abduction and sent her the name",
+          "correct": false
+        },
+        {
+          "text": "Misa read it with her eyes from Near's photo of Mello",
+          "correct": false
+        },
+        {
+          "text": "Mello gave his real name while holding her at gunpoint",
+          "correct": false
+        }
+      ],
+      "explanation": "Soichiro read Mello's real name with his eyes during the raid on the hideout before he died, and Light passed it on to Takada. Mello had taken Near's photo, and Misa had lost her eyes by then."
+    },
+    {
+      "id": 19,
+      "text": "Going into the warehouse meeting, Light expected Near to tamper with Mikami's notebook. What did Light's plan to beat that involve?",
+      "choices": [
+        {
+          "text": "Mikami kept a fake notebook as a decoy",
+          "correct": true
+        },
+        {
+          "text": "Mikami checked the fake every day for tampering",
+          "correct": true
+        },
+        {
+          "text": "Takada did the real killings from names Mikami sent her",
+          "correct": true
+        },
+        {
+          "text": "Mikami wrote Takada's name in the real notebook",
+          "correct": false
+        }
+      ],
+      "explanation": "Light had Mikami make a fake notebook and check it daily, while Takada did the killings from the names Mikami sent, so Mikami looked like X-Kira. Writing Takada's name was Mikami's own move against Light's orders, and it led Gevanni to the real notebook."
+    }
+  ]
+}

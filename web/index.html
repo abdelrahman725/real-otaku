@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real Otaku</title>
+  <meta name="description"
+    content="A quiz for true anime fans: pick one season, movie or OVA and find out how well you understood it.">
+  <link rel="preload" href="fonts/reggae-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // The view the URL asks for. Run here, before the page is drawn, so that only that view is ever shown,
+    // even on a refresh or a link opened directly. CSS shows only the elements whose data-views list it;
+    // app.js calls this again on every navigation.
+    //   /                          home
+    //   ?view=our-story            our story
+    //   ?entry=<MAL ID>            entry
+    //   ?entry=<MAL ID>&view=quiz  quiz
+    function viewInUrl() {
+      const params = new URLSearchParams(location.search);
+      if (!Number(params.get("entry"))) return params.get("view") === "our-story" ? "our-story" : "home";
+      return params.get("view") === "quiz" ? "quiz" : "entry";
+    }
+    document.documentElement.dataset.view = viewInUrl();
+  </script>
+  <script src="app.js" type="module"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <!-- every view: the same bar, so the otaku name never moves; home has the big title instead of the small link -->
+    <div class="top-bar">
+      <a class="brand" href="/" data-route data-views="entry quiz our-story">Real Otaku</a>
+      <p id="otaku-name" class="otaku-name" hidden title="your otaku name"></p>
+    </div>
+    <!-- home only -->
+    <div class="hero" data-views="home">
+      <h1>Real Otaku</h1>
+      <p>A place for <strong>Only</strong> true anime fans.</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- home: / -->
+    <div id="home-view" data-views="home">
+      <div class="intro">
+        <section>
+          <h2>The problem</h2>
+          <p>Typical anime quizzes ask for a character name, a place, or a simple world rule. Who cares about that? And
+            a quick search answers that; you can get full marks without understanding the story.
+          </p>
+        </section>
+        <section>
+          <h2>Our solution</h2>
+          <p>
+            True anime fans (like you!) know that anime is much deeper than that. We ask the <strong>"why"</strong>,
+            Why did a character make that choice? What did it lead to? How do two moments
+            connect? We reward deep understanding, not memorising.</p>
+        </section>
+      </div>
+      <div class="search" role="search" aria-label="Anime search">
+        <div class="combobox">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+          <input id="search-input" type="search" role="combobox" aria-label="Search for an anime"
+            aria-autocomplete="list" aria-expanded="false" aria-controls="search-listbox" autocomplete="off"
+            autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search for an anime...">
+          <span id="search-spinner" class="spinner" hidden aria-hidden="true"></span>
+          <ul id="search-listbox" role="listbox" aria-label="Suggestions" hidden></ul>
+        </div>
+        <!-- Hidden for now; remove `hidden` to show the Resolver's ranking details again. -->
+        <label class="debug-toggle" hidden><input type="checkbox" id="debug-toggle"> Show ranking details</label>
+        <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      </div>
+      <!-- filled by app.js -->
+      <div id="franchise-list"></div>
+      <p class="coming-soon">Don't worry, otaku: your favourite anime will be here very soon.</p>
+    </div>
+
+    <!-- entry: ?entry=<MAL ID> -->
+    <div id="entry-view" data-views="entry">
+      <!-- filled by app.js -->
+      <div id="entry-details"></div>
+      <section id="quiz-intro" class="quiz-intro" aria-labelledby="quiz-intro-title" hidden>
+        <h2 id="quiz-intro-title">Ready for the otaku quiz?</h2>
+        <p>5 challenging multiple-choice questions about this anime. A question can have more than one
+          correct answer.</p>
+        <button type="button" class="button" id="start-quiz">Start quiz</button>
+      </section>
+    </div>
+
+    <!-- quiz: ?entry=<MAL ID>&view=quiz -->
+    <!-- filled by quiz.js -->
+    <div id="quiz-view" data-views="quiz"></div>
+
+    <!-- our story: ?view=our-story -->
+    <article id="our-story-view" class="our-story" data-views="our-story">
+      <h1>Our story</h1>
+
+      <p>Most online quizzes for anime are trivia: they reward you for remembering things like names and basic
+        anime-world rules.</p>
+
+      <h2>Why not just ask an AI chatbot for a challenging quiz?</h2>
+      <p>You'd probably get something better than trivia, but often not a quiz you can trust. "Challenging" is also
+        vague. AI often answers from memory, where the anime can get mixed up with the manga, other seasons or fan
+        theories, and it sounds just as sure when it's wrong. And nobody checks the quiz before you take it: when it
+        marks you wrong, was it you or the AI?
+      </p>
+
+      <h2>Introducing Real Otaku</h2>
+      <p>A free, non-commercial platform for true anime fans that solves that tedious problem. The goal here is
+        different: you pick an anime and take a real quiz that tests how well you understood the story, motivations,
+        intentions, why things happened and how they connect.
+      </p>
+
+      <p>We use AI too! The difference is what we put around it: story notes checked against their sources, clear rules
+        for what makes a good question, a second check that throws out unfair ones, and a human (another anime geek) who
+        approves every question you see.
+      </p>
+
+      <h2>How questions are created</h2>
+      <p>Questions are written by AI and approved by a human. They are all prepared in advance, in four steps:</p>
+      <ol>
+        <li><strong>Collect the story.</strong> We gather what happens in the anime from its Fandom wiki, Wikipedia and
+          Wikiquote, and turn it into notes: events, motives, causes, consequences and the rules of its world. When
+          episode transcripts are available, we use them too, to get the dialogue right: who said what, word for
+          word.</li>
+        <li><strong>Write.</strong> An AI model writes the questions from those notes, and is told not to use anything
+          else it knows about the anime. It is explicitly asked for high-quality questions: challenging but fair, clear
+          to read, and about the "why" rather than names and dates. It aims for quality and not quantity.</li>
+        <li><strong>Challenge.</strong> In a separate check, AI answers each question without seeing the marked answers.
+          If it disagrees with them, or finds the question unfair, the question is thrown out.</li>
+        <li><strong>Approve.</strong> A human reviews the questions, and only the approved ones reach your quiz.</li>
+      </ol>
+
+      <h2>Data and licences</h2>
+      <p>The data about each anime contains information from
+        <a href="https://github.com/cedya77/anime-offline-database" target="_blank"
+          rel="noopener">anime-offline-database</a>, made available under the
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> and
+        <a href="https://opendatacommons.org/licenses/dbcl/1-0/" target="_blank" rel="noopener">DbCL 1.0</a>.
+      </p>
+    </article>
+  </main>
+
+  <dialog id="name-dialog" aria-labelledby="name-title">
+    <form>
+      <h2 id="name-title">What's your otaku name?</h2>
+      <p class="muted">You'll only be asked once. It is saved in this browser only.</p>
+      <input name="otakuName" type="text" aria-labelledby="name-title" required maxlength="30" autocomplete="nickname"
+        autofocus>
+      <div class="actions">
+        <button type="submit" class="button">Start quiz</button>
+        <button type="button" class="button button-plain" id="name-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>Created by <a href="https://github.com/abdelrahman725" target="_blank" rel="noopener">Bedo</a> with love and
+        <span class="with-icon">enthusiasm
+          <svg class="icon heart" aria-hidden="true">
+            <use href="icons.svg#heart" />
+          </svg>
+        </span>
+      </p>
+      <nav aria-label="Footer">
+        <a class="with-icon" href="/?view=our-story" target="_blank" rel="noopener">
+          <svg class="icon book" aria-hidden="true">
+            <use href="icons.svg#book" />
+          </svg>
+          Our story
+        </a>
+        <a class="with-icon" href="https://github.com/abdelrahman725/real-otaku" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true">
+            <use href="icons.svg#github" />
+          </svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </footer>
+</body>
+
+</html>

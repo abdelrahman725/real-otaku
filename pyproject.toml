@@ -1,0 +1,47 @@
+[project]
+name = "real-otaku"
+version = "0.1.0"
+description = "Real Otaku: a quiz that tests how well true fans understand one specific anime entry."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.162.4",
+    "httpx>=0.29.0",
+    "mwparserfromhell>=0.7.2",
+    "rapidfuzz>=3.14.6",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+real-otaku-import = "real_otaku.anime_entries:main"
+real-otaku-serve = "real_otaku.api:main"
+real-otaku-kb = "real_otaku.kb_pipeline.cli:main"
+real-otaku-quiz = "real_otaku.quiz.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "FAST"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.vercel]
+# Where Vercel finds the app (docs/deployment.md P8). "src." is needed: it looks for the file from the project root.
+entrypoint = "src.real_otaku.api:app"
+
+[tool.uv.extra-build-variables]
+# mwparserfromhell has no Python 3.14 wheel; build its official pure-Python tokenizer (no C compiler/headers needed).
+mwparserfromhell = { WITH_EXTENSION = "0" }
